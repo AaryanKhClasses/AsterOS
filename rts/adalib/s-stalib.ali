@@ -1,0 +1,27 @@
+V "GNAT Lib v16"
+A -nostdinc
+A -O2
+A -gnatg
+A -gnat2022
+A -fno-stack-protector
+A -fno-pie
+A -mno-red-zone
+A -mcmodel=kernel
+A -mtune=generic
+A -march=x86-64
+P
+
+RN
+
+U system.standard_library%s  s-stalib.ads	d8cf2714 NE OL PU PK
+W system%s		system.ads		system.ali
+
+D system.ads		20261216075517 96075e7b system%s
+D s-stalib.ads		20261216075627 4ec8796f system.standard_library%s
+G a e
+G c Z s s [adafinal system__standard_library 3 14 none]
+X 1 system.ads
+6K9*System 37e11 2|1r9 4r5
+X 2 s-stalib.ads
+1K16*Standard_Library 1|6k9 2|4l12 4e28
+3U14*Adafinal

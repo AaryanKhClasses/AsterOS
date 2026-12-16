@@ -1,0 +1,22 @@
+project Aster is
+    for Languages use ("Ada");
+    for Source_Dirs use ("src");
+    for Object_Dir use "build/obj";
+    for Exec_Dir use "build/bin";
+    for Main use ("kernel_main.adb");
+
+    package Compiler is
+        for Default_Switches ("Ada") use
+            ("-gnat2022", "-O2", "-fno-stack-protector", "-fno-pie", "-fno-pic", "-mno-red-zone", "-mcmodel=kernel", "-mno-sse", "-mno-sse2", "-mno-mmx");
+    end Compiler;
+
+    package Binder is
+        for Default_Switches ("Ada") use
+            ();
+    end Binder;
+
+    package Linker is
+        for Default_Switches ("Ada") use
+            ("-T", "linker.ld", "-nostdlib", "-static", "-z", "max-page-size=0x1000");
+    end Linker;
+end Aster;

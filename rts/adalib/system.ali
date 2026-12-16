@@ -1,0 +1,54 @@
+V "GNAT Lib v16"
+A -O2
+A -gnatg
+A -gnat2022
+A -fno-stack-protector
+A -fno-pie
+A -mno-red-zone
+A -mcmodel=kernel
+A -mtune=generic
+A -march=x86-64
+P
+
+RN
+RR NO_EXCEPTION_PROPAGATION
+RR NO_FINALIZATION
+RV NO_LONG_LONG_INTEGERS
+RR NO_SECONDARY_STACK
+RR NO_TASKING
+RV NO_IMPLEMENTATION_ATTRIBUTES
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_IMPLEMENTATION_RESTRICTIONS
+RR NO_ELABORATION_CODE
+
+U system%s		system.ads		96075e7b NE OL PU PK
+
+D system.ads		20261216075517 96075e7b system%s
+G a e
+X 1 system.ads
+6K9*System 37l5 37e11
+10E9*Name 10e35 11r27
+10n18*SYSTEM_NAME_GNAT{10E9} 11r35
+11e4*System_Name{10E9}
+13N4*Min_Int
+14N4*Max_Int
+15N4*Max_Binary_Modulus
+16N4*Max_Nonbinary_Modulus
+17N4*Max_Base_Digits
+18N4*Max_Digits
+19N4*Max_Mantissa 20r38
+20N4*Fine_Delta
+21N4*Tick
+23M9*Address 24r28
+24m4*Null_Address{23M9}
+26N4*Storage_Unit
+27N4*Word_Size 28r35
+28N4*Memory_Size
+30E9*Bit_Order 30e57 31r33
+30n23*High_Order_First{30E9}
+30n41*Low_Order_First{30E9} 31r46
+31e4*Default_Bit_Order{30E9}
+33b4*Configurable_Run_Time{boolean}
+34b4*Supress_Standard_IO{boolean}
+35b4*Use_Ada_Main_Program_Name{boolean}
+36b4*ZCX_By_Default{boolean}
