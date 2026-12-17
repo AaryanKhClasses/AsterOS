@@ -1,11 +1,15 @@
+with Limine;
+with Serial;
 with System.Machine_Code; use System.Machine_Code;
 
 package body Kernel is
    procedure Kernel_Main is
    begin
-      Asm("cli", Volatile => True);
+      Asm ("cli", Volatile => True);
+      Serial.Init;
+      Serial.Put_Line ("AsterOS Kernel Booted in 64-bit Long Mode.");
       loop
-         Asm("hlt", Volatile => True);
+         Asm ("hlt", Volatile => True);
       end loop;
    end Kernel_Main;
 end Kernel;
