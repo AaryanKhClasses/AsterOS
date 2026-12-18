@@ -1,4 +1,4 @@
-with Limine;
+with Console;
 with Serial;
 with System.Machine_Code; use System.Machine_Code;
 
@@ -8,6 +8,11 @@ package body Kernel is
       Asm ("cli", Volatile => True);
       Serial.Init;
       Serial.Put_Line ("AsterOS Kernel Booted in 64-bit Long Mode.");
+      
+      Console.Init;
+      Console.Clear (16#00111827#);
+      Serial.Put_Line ("Console Initialized.");
+
       loop
          Asm ("hlt", Volatile => True);
       end loop;
