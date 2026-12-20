@@ -11,6 +11,7 @@ package body Kernel is
       
       Console.Init;
       Console.Clear (16#00111827#);
+      Console.Put_String ("ASTER OS!", 20, 20, 16#0038BDF8#, 16#00111827#);
       Serial.Put_Line ("Console Initialized.");
 
       loop
