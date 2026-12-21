@@ -8,6 +8,10 @@ package body Console is
    FB_Width  : Natural         := 0;
    FB_Height : Natural         := 0;
    FB_Pitch  : Storage_Offset  := 0;
+   Cursor_X  : Natural         := 0;
+   Cursor_Y  : Natural         := 0;
+   FG_Color  : Unsigned_32     := 16#00FFFFFF#;
+   BG_Color  : Unsigned_32     := 16#00111827#;
 
    procedure Init is
    begin
@@ -37,6 +41,8 @@ package body Console is
             Put_Pixel (X, Y, Color);
          end loop;
       end loop;
+      Cursor_X := 0;
+      Cursor_Y := 0;
    end Clear;
 
    procedure Put_Pixel (X, Y : Natural; Color : Unsigned_32) is
@@ -76,6 +82,79 @@ package body Console is
          CX := CX + 8;
       end loop;
    end Put_String;
+
+   procedure Set_Colors (FG, BG : Unsigned_32) is
+   begin
+      FG_Color := FG;
+      BG_Color := BG;
+   end Set_Colors;
+
+   procedure Scroll_Up is
+      Row_Bytes : constant Storage_Offset := Storage_Offset (FB_Pitch);
+      Line_H : constant Storage_Offset := 8;
+      Max_Y : constant Storage_Offset := Storage_Offset (FB_Height) - Line_H;
+   begin
+      for Y in 0 .. Max_Y - 1 loop
+         declare
+            Dst : Unsigned_8 with Import, Address => FB_Addr + Y * Row_Bytes;
+            Src : Unsigned_8 with Import, Address => FB_Addr + (Y + Line_H) * Row_Bytes;
+            pragma Unreferenced (Dst, Src);
+         begin
+            for X in 0 .. Storage_Offset (FB_Width * 4) - 1 loop
+               declare
+                  D : Unsigned_8 with Import, Address => FB_Addr + Y * Row_Bytes + X;
+                  S : Unsigned_8 with Import, Address => FB_Addr + (Y + Line_H) * Row_Bytes + X;
+               begin
+                  D := S;
+               end;
+            end loop;
+         end;
+      end loop;
+
+      for Y in Natural (Max_Y) .. FB_Height - 1 loop
+         for X in 0 .. FB_Width - 1 loop
+            Put_Pixel (X, Y, BG_Color);
+         end loop;
+      end loop;
+   end Scroll_Up;
+
+   procedure New_Line is
+   begin
+      Cursor_X := 0;
+      if Cursor_Y + 16 <= FB_Height then
+         Cursor_Y := Cursor_Y + 8;
+      else
+         Scroll_Up;
+      end if;
+   end New_Line;
+
+   procedure Put (C : Character) is
+   begin
+      if C = ASCII.LF then
+         New_Line;
+         return;
+      end if;
+
+      if Cursor_X + 8 > FB_Width then
+         New_Line;
+      end if;
+
+      Draw_Char (C, Cursor_X, Cursor_Y, FG_Color, BG_Color);
+      Cursor_X := Cursor_X + 8;
+   end Put;
+
+   procedure Put (S : String) is
+   begin
+      for C of S loop
+         Put (C);
+      end loop;
+   end Put;
+
+   procedure Put_Line (S : String) is
+   begin
+      Put (S);
+      New_Line;
+   end Put_Line;
 
    function Width return Natural is (FB_Width);
    function Height return Natural is (FB_Height);

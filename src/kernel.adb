@@ -10,8 +10,9 @@ package body Kernel is
       Serial.Put_Line ("AsterOS Kernel Booted in 64-bit Long Mode.");
       
       Console.Init;
+      Console.Set_Colors (16#0038BDF8#, 16#00111827#);
       Console.Clear (16#00111827#);
-      Console.Put_String ("ASTER OS!", 20, 20, 16#0038BDF8#, 16#00111827#);
+      Console.Put_Line ("ASTER OS!");
       Serial.Put_Line ("Console Initialized.");
 
       loop
