@@ -10,6 +10,7 @@ $(KERNEL): $(wildcard src/*.adb src/*.ads) aster.gpr linker.ld Makefile
 		build/obj/kernel.o build/obj/limine.o \
 		build/obj/last_chance_handler.o \
 		build/obj/io.o build/obj/serial.o build/obj/console.o \
+		build/obj/gdt.o build/obj/idt.o \
 		-o $(KERNEL)
 
 $(ISO): $(KERNEL) limine.conf

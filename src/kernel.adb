@@ -1,4 +1,6 @@
 with Console;
+with GDT;
+with IDT;
 with Serial;
 with System.Machine_Code; use System.Machine_Code;
 
@@ -12,8 +14,16 @@ package body Kernel is
       Console.Init;
       Console.Set_Colors (16#0038BDF8#, 16#00111827#);
       Console.Clear (16#00111827#);
-      Console.Put_Line ("ASTER OS!");
-      Serial.Put_Line ("Console Initialized.");
+      Console.Put_Line ("ASTER OS - 64 Bit ADA Kernel");
+      Serial.Put_Line ("[AOS] Console Initialized.");
+
+      GDT.Init;
+      Console.Put_Line("[OK] GDT Loaded (0x08 code, 0x10 data)");
+      Serial.Put_Line ("[AOS] GDT Loaded");
+
+      IDT.Init;
+      Console.Put_Line("[OK] IDT Loaded (256 entries)");
+      Serial.Put_Line ("[AOS] IDT Loaded");
 
       loop
          Asm ("hlt", Volatile => True);
