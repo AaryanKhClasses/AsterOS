@@ -1,6 +1,8 @@
 with Console;
 with GDT;
 with IDT;
+with Interrupts;
+with PIC;
 with Serial;
 with System.Machine_Code; use System.Machine_Code;
 
@@ -22,8 +24,10 @@ package body Kernel is
       Serial.Put_Line ("[AOS] GDT Loaded");
 
       IDT.Init;
-      Console.Put_Line("[OK] IDT Loaded (256 entries)");
-      Serial.Put_Line ("[AOS] IDT Loaded");
+      Interrupts.Init;
+      PIC.Remap;
+      Console.Put_Line("[OK] IDT Loaded (256 entries) & PIC Remapped (IRQ0 -> 32)");
+      Serial.Put_Line ("[AOS] IDT Loaded & PIC Remapped");
 
       loop
          Asm ("hlt", Volatile => True);

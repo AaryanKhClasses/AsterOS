@@ -5,12 +5,14 @@ all: $(ISO)
 
 $(KERNEL): $(wildcard src/*.adb src/*.ads) aster.gpr linker.ld Makefile
 	gprbuild -P aster.gpr --RTS=rts -c -b
+	as src/isr.s -o build/obj/isr.o
 	ld -T linker.ld -nostdlib -static -z max-page-size=0x1000 \
 		build/obj/kernel_main.o \
 		build/obj/kernel.o build/obj/limine.o \
 		build/obj/last_chance_handler.o \
 		build/obj/io.o build/obj/serial.o build/obj/console.o \
 		build/obj/gdt.o build/obj/idt.o \
+		build/obj/isr.o build/obj/interrupts.o build/obj/pic.o \
 		-o $(KERNEL)
 
 $(ISO): $(KERNEL) limine.conf
