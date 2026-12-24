@@ -4,7 +4,9 @@ with IDT;
 with Interrupts;
 with PIC;
 with Serial;
+with Interfaces; use Interfaces;
 with System.Machine_Code; use System.Machine_Code;
+with Timer;
 
 package body Kernel is
    procedure Kernel_Main is
@@ -26,11 +28,22 @@ package body Kernel is
       IDT.Init;
       Interrupts.Init;
       PIC.Remap;
+      Timer.Init (100);
       Console.Put_Line("[OK] IDT Loaded (256 entries) & PIC Remapped (IRQ0 -> 32)");
       Serial.Put_Line ("[AOS] IDT Loaded & PIC Remapped");
 
-      loop
-         Asm ("hlt", Volatile => True);
-      end loop;
+      Asm ("sti", Volatile => True);
+
+      declare
+         Last_Sec : Unsigned_64 := 0;
+      begin
+         loop
+            Asm ("hlt", Volatile => True);
+            if Timer.Get_Ticks / 100 /= Last_Sec then
+               Last_Sec := Timer.Get_Ticks / 100;
+               Serial.Put ('.');
+            end if;
+         end loop;
+      end;
    end Kernel_Main;
 end Kernel;
