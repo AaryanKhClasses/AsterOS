@@ -2,6 +2,7 @@ with Console;
 with GDT;
 with IDT;
 with Interrupts;
+with Keyboard;
 with PIC;
 with Serial;
 with Interfaces; use Interfaces;
@@ -29,8 +30,11 @@ package body Kernel is
       Interrupts.Init;
       PIC.Remap;
       Timer.Init (100);
+      Keyboard.Init;
       Console.Put_Line("[OK] IDT Loaded (256 entries) & PIC Remapped (IRQ0 -> 32)");
       Serial.Put_Line ("[AOS] IDT Loaded & PIC Remapped");
+      Console.Put_Line("[OK] Timer (IRQ0 / 100 Hz) and Keyboard (IRQ1) Initialized");
+      Serial.Put_Line ("[AOS] Timer and Keyboard Initialized");
 
       Asm ("sti", Volatile => True);
 
@@ -39,10 +43,13 @@ package body Kernel is
       begin
          loop
             Asm ("hlt", Volatile => True);
-            if Timer.Get_Ticks / 100 /= Last_Sec then
-               Last_Sec := Timer.Get_Ticks / 100;
-               Serial.Put ('.');
-            end if;
+            while Keyboard.Has_Key loop
+               declare
+                  C : constant Character := Keyboard.Get_Key;
+               begin
+                  Console.Put (C);
+               end;
+            end loop;
          end loop;
       end;
    end Kernel_Main;

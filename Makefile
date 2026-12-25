@@ -13,7 +13,7 @@ $(KERNEL): $(wildcard src/*.adb src/*.ads) aster.gpr linker.ld Makefile
 		build/obj/io.o build/obj/serial.o build/obj/console.o \
 		build/obj/gdt.o build/obj/idt.o \
 		build/obj/isr.o build/obj/interrupts.o build/obj/pic.o \
-		build/obj/timer.o \
+		build/obj/timer.o build/obj/keyboard.o \
 		-o $(KERNEL)
 
 $(ISO): $(KERNEL) limine.conf
