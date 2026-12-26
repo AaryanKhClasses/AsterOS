@@ -18,10 +18,14 @@ SECTIONS {
 
     .rodata : {
         *(.rodata .rodata.*)
+    } :rodata
+    . = ALIGN(4096);
+
+    .requests : {
         KEEP(*(.requests_start_marker))
         KEEP(*(.requests))
         KEEP(*(.requests_end_marker))
-    } :rodata
+    } :data
     . = ALIGN(4096);
 
     .data : {

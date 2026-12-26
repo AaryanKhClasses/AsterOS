@@ -10,6 +10,7 @@ package Console is
    procedure Put (C : Character);
    procedure Put (S : String);
    procedure Put_Line (S : String);
+   procedure Put_Dec (V : Unsigned_64);
    function Width return Natural;
    function Height return Natural;
 end Console;

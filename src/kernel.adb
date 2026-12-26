@@ -3,6 +3,7 @@ with GDT;
 with IDT;
 with Interrupts;
 with Keyboard;
+with Mem;
 with PIC;
 with Serial;
 with Interfaces; use Interfaces;
@@ -35,6 +36,13 @@ package body Kernel is
       Serial.Put_Line ("[AOS] IDT Loaded & PIC Remapped");
       Console.Put_Line("[OK] Timer (IRQ0 / 100 Hz) and Keyboard (IRQ1) Initialized");
       Serial.Put_Line ("[AOS] Timer and Keyboard Initialized");
+
+      Mem.Init;
+      Console.Put_Line("[OK] Memory Initialized");
+      Serial.Put_Line ("[AOS] Memory Initialized");
+      Console.Put ("[OK] Total Usable Memory: ");
+      Console.Put_Dec (Mem.Total_Usable_MiB);
+      Console.Put_Line (" MiB");
 
       Asm ("sti", Volatile => True);
 

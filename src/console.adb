@@ -156,6 +156,25 @@ package body Console is
       New_Line;
    end Put_Line;
 
+   procedure Put_Dec (V : Unsigned_64) is
+      Buf : String (1 .. 20);
+      Idx : Natural := Buf'Last;
+      Val : Unsigned_64 := V;
+   begin
+      if Val = 0 then
+         Put ('0');
+         return;
+      end if;
+
+      while Val > 0 loop
+         Buf (Idx) := Character'Val (Character'Pos ('0') + Natural (Val mod 10));
+         Val := Val / 10;
+         Idx := Idx - 1;
+      end loop;
+
+      Put (Buf (Idx + 1 .. Buf'Last));
+   end Put_Dec;
+
    function Width return Natural is (FB_Width);
    function Height return Natural is (FB_Height);
 end Console;
