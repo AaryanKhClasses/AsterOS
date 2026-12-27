@@ -7,6 +7,7 @@ with Mem;
 with PIC;
 with Serial;
 with Interfaces; use Interfaces;
+with Shell;
 with System.Machine_Code; use System.Machine_Code;
 with Timer;
 
@@ -45,20 +46,6 @@ package body Kernel is
       Console.Put_Line (" MiB");
 
       Asm ("sti", Volatile => True);
-
-      declare
-         Last_Sec : Unsigned_64 := 0;
-      begin
-         loop
-            Asm ("hlt", Volatile => True);
-            while Keyboard.Has_Key loop
-               declare
-                  C : constant Character := Keyboard.Get_Key;
-               begin
-                  Console.Put (C);
-               end;
-            end loop;
-         end loop;
-      end;
+      Shell.Run;
    end Kernel_Main;
 end Kernel;

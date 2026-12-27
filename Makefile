@@ -3,17 +3,18 @@ ISO    := build/aster.iso
 
 all: $(ISO)
 
-$(KERNEL): $(wildcard src/*.adb src/*.ads) aster.gpr linker.ld Makefile
+$(KERNEL): $(wildcard src/*.adb src/*.ads src/*.s) aster.gpr linker.ld Makefile
 	gprbuild -P aster.gpr --RTS=rts -c -b
 	as src/isr.s -o build/obj/isr.o
+	as src/memcmp.s -o build/obj/memcmp.o
 	ld -T linker.ld -nostdlib -static -z max-page-size=0x1000 \
 		build/obj/kernel_main.o \
 		build/obj/kernel.o build/obj/limine.o \
 		build/obj/last_chance_handler.o \
 		build/obj/io.o build/obj/serial.o build/obj/console.o \
 		build/obj/gdt.o build/obj/idt.o \
-		build/obj/isr.o build/obj/interrupts.o build/obj/pic.o \
-		build/obj/timer.o build/obj/keyboard.o build/obj/mem.o \
+		build/obj/isr.o build/obj/memcmp.o build/obj/interrupts.o build/obj/pic.o \
+		build/obj/timer.o build/obj/keyboard.o build/obj/mem.o build/obj/shell.o \
 		-o $(KERNEL)
 
 $(ISO): $(KERNEL) limine.conf
